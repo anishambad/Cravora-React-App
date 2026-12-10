@@ -25,7 +25,7 @@ const Navbar = () => {
     const getUser = async () => {
       try {
         const res = await axios.get(
-          "https://flavoro-backend-app.onrender.com/api/get-user",
+          "/api/get-user",
           { withCredentials: true }
         );
 

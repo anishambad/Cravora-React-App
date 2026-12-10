@@ -12,7 +12,7 @@ const Signup = () => {
 
   const handleSignup = async (e) => {
     e.preventDefault();
-    const res = await axios.post("https://flavoro-backend-app.onrender.com/api/signup", {
+    const res = await axios.post("/api/signup", {
       name,
       email,
       password,

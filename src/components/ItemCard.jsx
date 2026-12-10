@@ -6,7 +6,7 @@ import axios from "axios";
 import { setCart } from "../redux/slices/CartSlice";
 import { getCart } from "../helpers";
 
-const API = "https://flavoro-backend-app.onrender.com/api";
+const API = "/api";
 
 const ItemCard = ({ image, name, price, quantity, _id }) => {
   const dispatch = useDispatch();

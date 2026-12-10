@@ -13,7 +13,7 @@ const VerifyOtp = () => {
     e.preventDefault();
     try {
       const res = await axios.put(
-        "https://flavoro-backend-app.onrender.com/api/verify-otp",
+        "/api/verify-otp",
         {
           otp,
           newPassword: password,

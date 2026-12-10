@@ -34,7 +34,7 @@ const FoodCard = ({ id, img, name, price, desc, rating }) => {
     // 2. Save to the server in the background
     try {
       await axios.post(
-        `https://flavoro-backend-app.onrender.com/api/add-to-cart/${user._id}`,
+        `/api/add-to-cart/${user._id}`,
         item
       );
     } catch (error) {

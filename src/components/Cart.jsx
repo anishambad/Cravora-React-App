@@ -27,7 +27,7 @@ const Cart = () => {
 
   const checkout = async () => {
     const res = await axios.get(
-      "https://flavoro-backend-app.onrender.com/api/checkout",
+      "/api/checkout",
       {
         withCredentials: true,
       }
