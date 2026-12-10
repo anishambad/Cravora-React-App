@@ -4,7 +4,7 @@ import Success from "./Success";
 import Error from "./Error";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./Login";
-import Signup from "./Signup";
+import Signup from "./SignUp";
 import { Toaster } from "react-hot-toast";
 import ResetPassword from "./ResetPassword";
 import VerifyOtp from "./VerifyOtp";
