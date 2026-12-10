@@ -16,7 +16,7 @@ const {
   checkout,
   clearCart,
 } = require("./controllers/FeatureController");
-const { verifyToken } = require("./middlewares/verifyToken");
+const { verifyToken } = require("./middlewares/VerifyToken");
 
 // AUTH ROUTES
 router.post("/signup", signup);

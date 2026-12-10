@@ -3,7 +3,7 @@ import Home from "./Home";
 import Success from "./Success";
 import Error from "./Error";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Login from "./Login";
+import Login from "./login";
 import Signup from "./SignUp";
 import { Toaster } from "react-hot-toast";
 import ResetPassword from "./ResetPassword";
