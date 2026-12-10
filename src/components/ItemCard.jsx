@@ -1,46 +1,75 @@
-import React from "react";
-import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
+import React, { useEffect, useState } from "react";
+import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { MdDelete } from "react-icons/md";
-import { useDispatch } from "react-redux";
-import toast from 'react-hot-toast'
-import {
-  removeFromCart,
-  incrementQty,
-  decrementQty,
-} from "../redux/slices/CartSlice";
-import { DiSafari } from "react-icons/di";
+import { useDispatch, useSelector } from "react-redux";
+import { removeFromCart, setCart } from "../redux/slices/CartSlice";
+import { incrementQty, decrementQty } from "../redux/slices/CartSlice";
+import toast, { Toaster } from "react-hot-toast";
+import axios from "axios";
+import { getCart } from "../helpers";
 
-const ItemCard = ({ id, name, qty, price, img }) => {
+const ItemCard = ({ id, image, name, price, quantity, _id }) => {
   const dispatch = useDispatch();
-  return (
-    <div className="flex gap-2 shadow-md rounded-lg p-2">
-      <MdDelete
-        onClick={() =>{ dispatch(removeFromCart({ id, img, name, price, qty }));
-        toast(`${name} Removed!` , {
-          icon:"",
-        });
-      }}
-        className="absolute right-7 text-gray-600 cursor-pointer"
-      />
-      <img src={img} alt="" className="w-12.5 h-12.5" />
+  const user = useSelector((state) => state.auth.user);
 
-      <div className="leading-5">
-        <h2 className="font-bold text-gray-800 ">{name}</h2>
-        <div className="flex justify-between">
-          <span className="text-green-500 font-bold ">₹{price}</span>
-          <div className="flex justify-center items-center gap-2 absolute right-7">
+  const removeFromCart = async (id) => {
+    const res = await axios.delete(
+      `https://flavoro-backend-app.onrender.com/api/remove-from-cart/${id}`
+    );
+    const data = await res.data;
+    console.log(data);
+    toast.success(data.message);
+    getCart(user).then((data) => dispatch(setCart(data.cartItems)));
+  };
+
+  const incrementQuantity = async (id) => {
+    const res = await axios.put(
+      `https://flavoro-backend-app.onrender.com/api/increment-quantity/${id}`
+    );
+    const data = await res.data;
+    console.log(data);
+    getCart(user).then((data) => dispatch(setCart(data.cartItems)));
+  };
+
+  const decrementQuantity = async (id) => {
+    const res = await axios.put(
+      `https://flavoro-backend-app.onrender.com/api/decrement-quantity/${id}`
+    );
+    const data = await res.data;
+    console.log(data);
+    getCart(user).then((data) => dispatch(setCart(data.cartItems)));
+  };
+
+  return (
+    <div className="flex gap-2 shadow-lg rounded-lg p-2 bg-white mb-3">
+      <MdDelete
+        className="absolute right-7 text-gray-600 cursor-pointer"
+        onClick={() => {
+          removeFromCart(_id);
+        }}
+      />
+      <img src={image} alt="pizza" className="w-[50px] h-[50px] my-auto" />
+      <div className="bg-white leading-5 ">
+        <h2 className="bg-white font-bold text-gray-800">{name}</h2>
+        <div className="flex justify-between items-center w-full bg-white">
+          <span className="text-green-500 font-bold bg-white mt-1">
+            ₹{price}
+          </span>
+          <div className="flex justify-center items-center gap-2 bg-white absolute right-7">
             <AiOutlineMinus
               onClick={() =>
-                qty > 1
-                  ? dispatch(decrementQty({ id }))
-                  : dispatch(removeFromCart({ id }))
+                quantity > 1 ? decrementQuantity(_id) : quantity == 0
               }
-              className="border-2 border-gray-600 text-gray-600hover:text-white hover:bg-green-500 hover:border-none rounded-md p-1 text-xl transition-all ease-linear cursor-pointer"
+              className="bg-white border-2 border-gray-600 text-gray-600 hover:text-white hover:bg-green-500 hover:border-none cursor-pointer transition-all ease-linear font-bold p-1 text-xl rounded-md"
             />
-            <span>{qty}</span>
+            <span className="text-green-500 font-semibold bg-white text-center select-none ">
+              {quantity}
+            </span>
             <AiOutlinePlus
-              onClick={() => dispatch(incrementQty({ id }))}
-              className="border-2 border-gray-600 text-gray-600 hover:text-white hover:bg-green-500 hover:border-none rounded-md p-1 text-xl transition-all ease-linear cursor-pointer"
+              onClick={() =>
+                quantity >= 1 ? incrementQuantity(_id) : quantity == 0
+              }
+              className="bg-white border-2 border-gray-600 text-gray-600 hover:text-white hover:bg-green-500 hover:border-none cursor-pointer transition-all ease-linear font-bold p-1 text-xl rounded-md"
             />
           </div>
         </div>
