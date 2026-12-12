@@ -2,8 +2,6 @@
 
 A responsive food ordering web app where users can browse the menu, search and filter dishes, manage a cart and pay through Stripe Checkout.
 
-Live demo : https://cravora-react-app-anishambad-one.vercel.app/
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://cravora-react-app-anishambad-one.vercel.app/)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2-764ABC?logo=redux&logoColor=white)
@@ -11,6 +9,8 @@ Live demo : https://cravora-react-app-anishambad-one.vercel.app/
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+
+Live demo : https://cravora-react-app-anishambad-one.vercel.app/
 
 ## ✨ Features
 
